@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio Virtual de Hidrodinámica Agroindustrial</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>LABORATORIO VIRTUAL DE HIDRODINÁMICA</h1>
+        <h2>Transporte de jugos y pulpas de frutas</h2>
+        <p>Simulador educativo de la carrera de Agroindustria</p>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Bienvenido a nuestro laboratorio</h2>
+
+            <p>
+                Este simulador permite estudiar el comportamiento
+                de los jugos y pulpas de frutas durante su transporte
+                mediante tuberías en una planta agroindustrial.
+            </p>
+        </section>
+
+        <section>
+            <h2>CONTENIDOS DE HIDRODINÁMICA</h2>
+
+            <article>
+                <h3>1. Hidrodinámica</h3>
+                <p>Estudio de los fluidos en movimiento.</p>
+            </article>
+
+            <article>
+                <h3>2. Flujo de un fluido</h3>
+                <p>Estudio del movimiento del jugo por las tuberías.</p>
+            </article>
+
+            <article>
+                <h3>3. Ecuación de continuidad</h3>
+                <p>Relación entre el área y la velocidad del fluido.</p>
+            </article>
+
+            <article>
+                <h3>4. Ecuación de Bernoulli</h3>
+                <p>Relación entre presión, velocidad y altura.</p>
+            </article>
+
+        </section>
+
+    
+<section class="laboratorio">
+    <h2>LABORATORIO INTERACTIVO</h2>
+
+    <p>
+        Modifica las condiciones de transporte del jugo
+        y observa cómo cambian sus propiedades.
+    </p>
+
+    <h3>Datos del fluido y de la tubería</h3>
+
+    <label>Caudal (m³/s):</label>
+    <input type="number" id="caudal" value="0.002" step="0.001">
+
+    <label>Diámetro inicial (m):</label>
+    <input type="number" id="diametro1" value="0.10" step="0.01">
+
+    <label>Diámetro final (m):</label>
+    <input type="number" id="diametro2" value="0.05" step="0.01">
+
+    <button onclick="ejecutarSimulacion()">
+        CALCULAR SIMULACIÓN
+    </button>
+
+    <h3>Resultados</h3>
+
+    <div id="resultados">
+        Aquí aparecerán los resultados de la simulación.
+    </div>
+</section>
+
+<!-- PLANTA AGROINDUSTRIAL VIRTUAL -->
+
+<section class="planta-visual">
+
+    <h2>PLANTA AGROINDUSTRIAL VIRTUAL</h2>
+
+    <p>
+        Transporte de jugos y pulpas de frutas
+        mediante un sistema de tuberías.
+    </p>
+
+    <div class="contenedor-planta">
+
+        <svg id="plantaSVG" viewBox="0 0 1000 320"
+             xmlns="http://www.w3.org/2000/svg">
+
+
+            <!-- TANQUE DE ALMACENAMIENTO -->
+            <rect x="30" y="75" width="145" height="165"
+                  rx="12" fill="#dce8e8"
+                  stroke="#42666a" stroke-width="5"/>
+
+            <rect x="37" y="145" width="131" height="88"
+                  fill="#e99b45"/>
+
+            <text x="102" y="265"
+                  text-anchor="middle"
+                  font-size="17" fill="#263b3b">
+                Tanque inicial
+            </text>
+
+            <!-- TUBERIA DE SALIDA -->
+            <path d="M175 160 H215"
+                  stroke="#42666a" stroke-width="35"
+                  fill="none"/>
+
+            <!-- BOMBA -->
+            <circle cx="245" cy="160" r="35"
+                    fill="#397b68"
+                    stroke="#244c42" stroke-width="5"/>
+
+            <path d="M232 140 L265 160 L232 180 Z"
+                  fill="white"/>
+
+            <text x="245" y="220"
+                  text-anchor="middle"
+                  font-size="17" fill="#263b3b">
+                Bomba
+            </text>
+
+            <!-- TUBERIA ANCHA -->
+            <path d="M280 135 H440"
+                  stroke="#42666a" stroke-width="50"
+                  fill="none"/>
+
+            <path d="M280 135 H440"
+                  stroke="#e99b45" stroke-width="34"
+                  fill="none"/>
+
+            <!-- ESTRECHAMIENTO -->
+            <path d="M440 110 L510 130 H730 L800 110
+                     V210 L730 190 H510 L440 210 Z"
+                  fill="#42666a"/>
+
+            <path d="M450 125 L515 142 H725 L790 125
+                     V195 L725 178 H515 L450 195 Z"
+                  fill="#e99b45"/>
+
+            <!-- TUBERIA DE SALIDA -->
+            <path d="M800 160 H850"
+                  stroke="#42666a" stroke-width="50"
+                  fill="none"/>
+
+            <path d="M800 160 H850"
+                  stroke="#e99b45" stroke-width="34"
+                  fill="none"/>
+
+            <!-- TANQUE FINAL -->
+            <rect x="850" y="75" width="120" height="165"
+                  rx="12" fill="#dce8e8"
+                  stroke="#42666a" stroke-width="5"/>
+
+            <rect x="857" y="145" width="106" height="88"
+                  fill="#e99b45"/>
+
+            <text x="910" y="265"
+                  text-anchor="middle"
+                  font-size="17" fill="#263b3b">
+                Recepción
+            </text>
+
+            <!-- ETIQUETAS -->
+            <text x="600" y="85"
+                  text-anchor="middle"
+                  font-size="19" fill="#263b3b">
+                Tubería de menor diámetro
+            </text>
+            <!-- ANIMACIÓN DEL FLUJO DEL JUGO -->
+<circle id="particula1" r="7" fill="#ffffff">
+    <animateMotion
+        id="movimiento1"
+        dur="4s"
+        repeatCount="indefinite"
+        path="M175 160 H850"/>
+</circle>
+
+<circle id="particula2" r="7" fill="#ffffff">
+    <animateMotion
+        id="movimiento2"
+        dur="4s"
+        begin="1s"
+        repeatCount="indefinite"
+        path="M175 160 H850"/>
+</circle>
+
+<circle id="particula3" r="7" fill="#ffffff">
+    <animateMotion
+        id="movimiento3"
+        dur="4s"
+        begin="2s"
+        repeatCount="indefinite"
+        path="M175 160 H850"/>
+</circle>
+        </svg>
+        <button id="botonBomba" onclick="alternarBomba()">
+    APAGAR BOMBA
+</button>
+<div class="control-velocidad">
+
+    <label for="velocidadFlujo">
+        Velocidad del flujo:
+    </label>
+
+    <input
+        type="range"
+        id="velocidadFlujo"
+        min="1"
+        max="10"
+        value="4"
+    >
+
+    <span id="valorVelocidad">4</span>
+
+</div>
+<div class="medidor-presion">
+    <h3>MEDIDOR DE PRESIÓN DINÁMICA</h3>
+
+    <p>
+        Presión dinámica:
+        <strong id="valorPresion">0 Pa</strong>
+    </p>
+
+    <p>
+        Observa cómo cambia la presión cuando aumenta
+        la velocidad del fluido.
+    </p>
+</div>
+<!-- MEDIDOR DE CAUDAL -->
+<div class="medidor-caudal">
+    <h3>MEDIDOR DE CAUDAL</h3>
+
+    <p>
+        Caudal volumétrico:
+        <strong id="valorCaudal">0 m³/s</strong>
+    </p>
+
+    <p>
+        Este instrumento indica cuánto volumen de fluido
+        circula por la tubería cada segundo.
+    </p>
+</div>
+<!-- MODULO EFECTO VENTURI -->
+<div class="modulo-venturi">
+
+    <h3>EXPERIMENTO: EFECTO VENTURI</h3>
+
+    <p>
+    El efecto Venturi describe cómo, cuando un fluido circula por una tubería que reduce su sección transversal, su velocidad aumenta y su presión disminuye, considerando un flujo ideal e incompresible.
+    </p>
+
+    <div class="resultados-venturi">
+
+        <p>
+            <strong>Velocidad en la tubería ancha:</strong>
+            <span id="velocidadVenturi1">0 m/s</span>
+        </p>
+
+        <p>
+            <strong>Velocidad en la tubería estrecha:</strong>
+            <span id="velocidadVenturi2">0 m/s</span>
+        </p>
+
+        <p>
+            <strong>Diferencia de presión:</strong>
+            <span id="diferenciaPresionVenturi">0 Pa</span>
+        </p>
+
+    </div>
+
+</div>
+    </div>
+    <!-- MODULO: LINEAS DE FLUJO -->
+<div class="modulo-lineas-flujo">
+
+    <h3>EXPERIMENTO: LÍNEAS DE FLUJO</h3>
+
+    <p>
+        Observa cómo se desplaza un fluido a través de una tubería.
+        Las líneas representan la dirección del movimiento del líquido.
+    </p>
+
+    <div class="visual-lineas">
+
+        <div class="linea-flujo"></div>
+        <div class="linea-flujo"></div>
+        <div class="linea-flujo"></div>
+        <div class="linea-flujo"></div>
+        <div class="linea-flujo"></div>
+
+    </div>
+
+    <p>
+        <strong>Concepto:</strong>
+        En un flujo estable, las líneas de corriente representan
+        la dirección de la velocidad del fluido.
+    </p>
+
+</div>
+<!-- MODULO: ECUACION DE CONTINUIDAD -->
+
+<div class="modulo-continuidad">
+
+    <h3>EXPERIMENTO: ECUACIÓN DE CONTINUIDAD</h3>
+
+    <p>
+        Observa cómo cambia la velocidad del agua cuando
+        circula por tuberías de diferentes diámetros.
+    </p>
+
+    <p>
+        <strong>Fórmula:</strong>
+        A₁ × v₁ = A₂ × v₂
+    </p>
+
+    <label>Caudal volumétrico (m³/s):</label>
+    <input type="number" id="caudalContinuidad"
+           value="0.002" min="0.000001" step="0.001">
+
+    <br><br>
+
+    <label>Diámetro de la tubería ancha (m):</label>
+    <input type="number" id="diametro1Continuidad"
+           value="0.10" min="0.001" step="0.01">
+
+    <br><br>
+
+    <label>Diámetro de la tubería estrecha (m):</label>
+    <input type="number" id="diametro2Continuidad"
+           value="0.05" min="0.001" step="0.01">
+
+    <br><br>
+
+    <button onclick="actualizarContinuidad()">
+    CALCULAR CONTINUIDAD
+</button>
+
+    <div class="resultados-continuidad">
+
+        <h4>RESULTADOS DEL EXPERIMENTO</h4>
+
+        <p>
+            Área de la tubería ancha:
+            <strong id="area1Continuidad">0 m²</strong>
+        </p>
+
+        <p>
+            Área de la tubería estrecha:
+            <strong id="area2Continuidad">0 m²</strong>
+        </p>
+
+        <p>
+            Velocidad en la tubería ancha:
+            <strong id="velocidad1Continuidad">0 m/s</strong>
+        </p>
+
+        <p>
+            Velocidad en la tubería estrecha:
+            <strong id="velocidad2Continuidad">0 m/s</strong>
+        </p>
+
+        <p id="explicacionContinuidad">
+            Introduce los datos y presiona calcular.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- FIN DEL MODULO DE CONTINUIDAD -->
+<!-- MODULO: ECUACION DE BERNOULLI -->
+<div class="modulo-bernoulli">
+
+    <h3>EXPERIMENTO: ECUACIÓN DE BERNOULLI</h3>
+
+    <p>
+        Modifica la velocidad y la altura del fluido
+        para observar cómo cambia la presión.
+    </p>
+
+    
+<div class="controles-bernoulli">
+
+    <div class="campo-bernoulli">
+        <label>Presión inicial (Pa):</label>
+        <input type="number" id="presionInicial" value="200000" min="0">
+    </div>
+
+    <div class="campo-bernoulli">
+        <label>Velocidad inicial (m/s):</label>
+        <input type="number" id="velocidadInicial" value="2" min="0">
+    </div>
+
+    <div class="campo-bernoulli">
+        <label>Altura inicial (m):</label>
+        <input type="number" id="alturaInicial" value="5">
+    </div>
+
+    <div class="campo-bernoulli">
+        <label>Velocidad final (m/s):</label>
+        <input type="number" id="velocidadFinal" value="4" min="0">
+    </div>
+
+    <div class="campo-bernoulli">
+        <label>Altura final (m):</label>
+        <input type="number" id="alturaFinal" value="2">
+    </div>
+
+    <div class="campo-bernoulli">
+        <label>Densidad del fluido (kg/m³):</label>
+        <input type="number" id="densidadBernoulli" value="1000" min="0.001">
+    </div>
+
+    <button type="button" onclick="ejecutarExperimentoBernoulli()">
+        CALCULAR BERNOULLI
+    </button>
+
+</div>
+    </div>
+
+    <div class="resultados-bernoulli">
+        <h4>RESULTADOS DEL EXPERIMENTO</h4>
+
+        <p>
+            Presión final:
+            <strong id="presionFinalBernoulli">0 Pa</strong>
+        </p>
+
+        <p id="explicacionBernoulli">
+            Introduce los datos y presiona calcular.
+        </p>
+    </div>
+
+</div>
+
+
+
+    <p class="nota-planta">
+        Esquema ilustrativo del transporte de jugo.
+        El color naranja representa el fluido.
+    </p>
+
+</section>
+
+    </main>
+
+    <footer>
+        <p>Proyecto académico - Agroindustria</p>
+    </footer>
+
+<script src="js/simulacion.js"></script>
+</body>
+</html>
